@@ -1,0 +1,14 @@
+# Core dependencies (required)
+numpy>=1.21
+pandas>=1.3
+scipy>=1.7
+scikit-learn>=1.0
+matplotlib>=3.5
+
+# Optional model backends (install as needed)
+xgboost>=1.6
+lightgbm>=3.3
+
+# Optional AutoML (heavy dependency)
+# autogluon.tabular>=1.0
+
