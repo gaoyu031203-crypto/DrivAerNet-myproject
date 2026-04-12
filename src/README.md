@@ -103,6 +103,36 @@ python -m pip install xgboost
 DATASET_NAMES = ["Fastback_F"]
 ```
 
+## 第一阶段完成情况与结论摘要
+
+### 第一阶段目标
+
+- 输入：车体参数表（结构化特征）
+- 输出：`Average Cd`
+- 任务：回归预测（baseline）
+- 目的：先打通“数据读取 -> 训练 -> 评估 -> 画图 -> 保存结果”的完整主线流程
+
+### 第一阶段已完成的具体内容
+
+- 数据处理：已完成原始数据读取、`Design_Category` 构造、特征与标签拆分、训练测试集划分
+- 数据集视角：已完成 `Fastback_F` 与 `Combined_All` 两种建模口径
+- 模型训练：已完成 `RandomForest`、`GradientBoosting`、`XGBoost`、`LightGBM` 多模型对比
+- 学习曲线实验：已完成 20/40/60/80/95% 训练比例、每个比例 `N_SPLITS=20` 次重复评估
+- 指标统计：已输出 `r2`、`mae`、`rmse`，并汇总 `mean_r2`、`std_r2`、`ci`
+- 结果产出：已生成指标 JSON、预测 CSV、散点图、学习曲线图、热力图、95%柱状图
+
+### 第一阶段结论摘要
+
+- `Fastback_F`：在 95% 训练比例下，`GradientBoosting` 表现最佳，`mean_r2 = 0.7641`，可作为该视角当前 baseline 首选
+- `Combined_All`：在 95% 训练比例下，`LightGBM` 表现最佳，`mean_r2 = 0.7859`，可作为全量数据视角当前 baseline 首选
+- 整体趋势：随训练数据比例从 20% 增加到 95%，各模型 `mean_r2` 均有提升，说明当前特征表对 `Average Cd` 具有可学习性
+
+### 下一步建议
+
+- 在首选模型基础上做参数搜索与特征重要性分析，提升精度并增强可解释性
+- 固化一次“可复现实验配置”（依赖版本、随机种子、配置快照）用于后续迭代对比
+- 将该 baseline 作为后续几何/深度模型的对照基线，持续比较增益
+
 ## 6. Git 最小工作流（推荐）
 
 每次改完代码，建议执行：
@@ -133,4 +163,3 @@ git blame src\main.py
 示例：
 - `feat: add r2 heatmap and 95pct bar chart`
 - `docs: add project README and git workflow`
-
